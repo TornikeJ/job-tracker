@@ -1,0 +1,87 @@
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px;
+    margin-bottom: 20px;
+}
+
+.header .icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #5B5BD6;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header h3 {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.views, .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 20px;
+}
+
+.view, .filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #44444D;
+    text-decoration: none;
+    min-height: 28px;
+}
+
+.view {
+    padding: 16px 8px;
+}
+
+.filter:before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    background: #55555FFF;
+    border-radius: 50%;
+}
+
+.filter--on-site::before {
+    background: #5B5BD6;
+}
+
+.filter--hybrid::before {
+    background: #C77A12;
+}
+
+.filter--remote::before {
+    background: #2F8F5B;
+}
+
+.views-title, .filters-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #6B6B76;
+    font-weight: 500;
+    margin-bottom: 2px;
+    padding: 0 8px 6px;
+}
+
+.view:hover, .filter:hover, .view.active {
+    cursor: pointer;
+    background: #EEEEFB;
+    color: #3535A0;
+}
+
+.filters {
+    margin-bottom: 0;
+}

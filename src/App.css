@@ -1,0 +1,27 @@
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 232px;
+    gap: 20px;
+    padding: 16px 12px;
+    max-width: 100%;
+    min-width: 232px;
+    background: #FFFFFF;
+    border-right: 1px solid #E6E6EA;
+}
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: #F5F5F7;
+    flex: 999 1 560px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 20px 28px 32px;
+}
+

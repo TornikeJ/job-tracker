@@ -1,0 +1,38 @@
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.application-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #1E1E24;
+}
+
+.form-group span {
+    color: #6B6B76;
+    margin-bottom: 6px;
+}
+
+.col {
+    width: 100%;
+}
+
+.form-group .error-message {
+    color: #9B1C12;
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}

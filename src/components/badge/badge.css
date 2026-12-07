@@ -1,0 +1,19 @@
+.badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.badge--remote {
+    background: #E3F4EA;
+    color: #1D6B43;
+}
+
+.badge--hybrid {
+    background: #FBEBD3;
+    color: #8A5208;
+}
+
+.badge--onsite {
+    background: #E9E9FA;
+    color: #3535A0;
+}

@@ -1,0 +1,44 @@
+.button {
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.button.button-sm {
+
+}
+
+.button.button-primary {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #5B5BD6;
+    color: #FFFFFF;
+}
+
+.button.button-secondary {
+    min-height: 44px;
+    padding: 0 16px;
+    background: transparent;
+    border: 1px solid #D9D9DF;
+    border-radius: 6px;
+    color: #55555FFF;
+}
+
+.button-primary:hover {
+    background-color: #ffffff;
+    border: 1px solid #5B5BD6;
+    color: #5B5BD6;
+}
+
+
+.button-secondary:hover {
+    background-color: #ffffff;
+    color: #1E1E24;
+}
+
+.button.border-none {
+    border: none;
+}

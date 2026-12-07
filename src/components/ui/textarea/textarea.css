@@ -1,0 +1,30 @@
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #D9D9DF;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: 400;
+    color: #1E1E24;
+    background: #FFFFFF;
+    resize: vertical;
+}
+
+.textarea.size-sm textarea {
+    width: 160px;
+}
+
+.textarea.size-md textarea{
+    width: 228px;
+}
+
+.textarea.size-flexible textarea {
+    width: 100%;
+}
+
+
+.textarea.border-none textarea {
+    border: 0;
+    outline: 0;
+}

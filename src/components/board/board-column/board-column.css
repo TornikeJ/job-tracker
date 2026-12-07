@@ -1,0 +1,48 @@
+.column {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 8px;
+    background: #ECECF0;
+    border-radius: 12px;
+    flex: 0 0 210px; /* Fixed 210px total = 190px inner content + 10px left/right padding */
+}
+
+
+.row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    padding: 4px 6px;
+}
+
+.row::before {
+    margin-right: 8px;
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    background: #55555FFF;
+    border-radius: 50%;
+}
+
+.row--applied::before {
+    background: #5B5BD6;
+}
+
+.row--interview::before {
+    background: #C77A12;
+}
+
+.row--offer::before {
+    background: #2F8F5B;
+}
+
+.row--cards-total {
+    font-size: 12px;
+    margin-left: auto;
+}
+
+.row--last {
+    align-self: start;
+}

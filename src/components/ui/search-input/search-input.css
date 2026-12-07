@@ -1,0 +1,11 @@
+.search-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1px solid #D9D9DF;
+    border-radius: 8px;
+    padding: 0 12px;
+    min-height: 44px;
+    box-sizing: border-box;
+}
