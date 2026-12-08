@@ -17,7 +17,7 @@ function App() {
             company: "Solveva",
             role: "Frontend",
             workType: "Remote",
-            date: "12/01/2026",
+            date: "2026-12-01",
             stage: "Wishlist",
         },
         {
@@ -25,7 +25,7 @@ function App() {
             company: "LeverX",
             role: "Frontend",
             workType: "Remote",
-            date: "11/02/2026",
+            date: "2026-11-02",
             stage: "Wishlist",
         },
         {
@@ -33,7 +33,7 @@ function App() {
             company: "Solveva",
             role: "Frontend",
             workType: "Remote",
-            date: "12/04/2026",
+            date: "2026-12-04",
             stage: "Interview",
         },
         {
@@ -41,7 +41,7 @@ function App() {
             company: "LeverX",
             role: "Frontend",
             workType: "Hybrid",
-            date: "12/07/2026",
+            date: "2026-12-07",
             stage: "Interview",
         },
     ];

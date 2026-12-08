@@ -10,9 +10,10 @@ interface ModalProps {
     subtitle?: string;
     formId?: string;
     children: React.ReactNode;
+    onDelete?: () => void;
 }
 
-export default function Modal({isOpen, onClose, title, subtitle, formId, children}: ModalProps) {
+export default function Modal({isOpen, onClose, title, subtitle, formId, children, onDelete}: ModalProps) {
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
@@ -43,8 +44,15 @@ export default function Modal({isOpen, onClose, title, subtitle, formId, childre
         </header>
         <div className="modal-body">{isOpen && children}</div>
         <div className="modal-footer">
-            <Button type={'button'} variant={'secondary'} onClick={onClose}>Cancel</Button>
-            <Button type={'submit'} form={formId}>Save</Button>
+            {onDelete && (
+                <Button type="button" variant="danger" onClick={onDelete}>
+                    Delete
+                </Button>
+            )}
+            <div className="footer-action">
+                <Button type={'button'} variant={'secondary'} onClick={onClose}>Cancel</Button>
+                <Button type={'submit'} form={formId}>Save</Button>
+            </div>
         </div>
     </dialog>;
 }

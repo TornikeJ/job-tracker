@@ -27,6 +27,15 @@
     color: #55555FFF;
 }
 
+.button.button-danger {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #9B1C12;
+    color: #FDECEA;
+}
+
 .button-primary:hover {
     background-color: #ffffff;
     border: 1px solid #5B5BD6;
@@ -37,6 +46,11 @@
 .button-secondary:hover {
     background-color: #ffffff;
     color: #1E1E24;
+}
+
+.button-danger:hover {
+    background-color: #9B1C12;
+    color: #FDECEA;
 }
 
 .button.border-none {

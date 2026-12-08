@@ -7,8 +7,8 @@
     max-height: 90vh;
     overflow-y: auto;
     background-color: #ffffff;
-    color: var(--color-text, #1E1E24);
-    border: 1px solid var(--color-border, #e2e8f0);
+    color: #1E1E24;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15),
     0 8px 10px -6px rgba(0, 0, 0, 0.1);
@@ -21,7 +21,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 20px 24px 12px;
-    border-bottom: 1px solid var(--color-border, #e2e8f0);
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .modal-header h2 {
@@ -40,13 +40,17 @@
 .modal-body {
     padding: 8px 24px 20px;
 }
-
 .modal-footer {
     display: flex;
-    justify-content: end;
-    gap: 8px;
     padding: 8px 24px 20px;
-    border-top: 1px solid var(--color-border, #e2e8f0);
+    border-top: 1px solid #e2e8f0;
+}
+
+
+.modal-footer .footer-action {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
 }
 
 @keyframes modal-fade-in {

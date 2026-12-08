@@ -46,3 +46,8 @@
 .row--last {
     align-self: start;
 }
+
+.column--drag-over {
+    outline: 2px dashed #5B5BD6;
+    background: #E4E4EC;
+}

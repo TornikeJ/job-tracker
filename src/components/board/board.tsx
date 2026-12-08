@@ -33,17 +33,49 @@ export default function Board() {
         handleCloseModal();
     }
 
+    function handleEditApplication(application: Application) {
+        setApplications((prev) =>
+            prev.map((app) =>
+                app.id === application.id ? {...application} : app
+            )
+        );
+        handleCloseModal();
+    }
+
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [stage, setStage] = useState<StageType>('Wishlist');
+    const [card, setEditCard] = useState<Application>();
 
     function handleCloseModal() {
         setIsModalOpen(false);
         setStage('Wishlist');
+        setEditCard(undefined)
     }
 
     function handleAddNewCard(stage: StageType) {
         setStage(stage);
         setIsModalOpen(true);
+    }
+
+    function handleMoveCard(cardId: string, targetStage: StageType) {
+        setApplications((prev) => {
+            const current = prev.find((app) => app.id === cardId);
+            if (!current || current.stage === targetStage) return prev;
+
+            return prev.map((app) =>
+                app.id === cardId ? { ...app, stage: targetStage } : app
+            );
+        });
+    }
+
+    function handleEditCard(card: Application) {
+        setEditCard(card);
+        setIsModalOpen(true);
+    }
+
+    function handleDeleteCard(cardId: string) {
+        setApplications((prev) => prev.filter((app) => app.id !== cardId));
+        handleCloseModal();
     }
 
     return <section className="board">
@@ -59,12 +91,16 @@ export default function Board() {
                     isOpen={isModalOpen}
                     onClose={handleCloseModal}
                     formId="application-form"
-                    title="New application"
+                    title={`${card ? 'Edit' : 'New'} application`}
+                    onDelete={card ? () => handleDeleteCard(card.id) : undefined}
                 >
                     <ApplicationForm
                         stage={stage}
                         formId="application-form"
-                        onSubmit={(newApp) => handleAddApplication(newApp)}
+                        card={card}
+                        onSubmit={(values) =>
+                            card ? handleEditApplication({...card, ...values}) : handleAddApplication(values)
+                        }
                     />
                 </Modal>
             </div>
@@ -75,6 +111,8 @@ export default function Board() {
                     key={column.stage}
                     column={column}
                     addNewCard={(stage) => handleAddNewCard(stage)}
+                    onDropCard={handleMoveCard}
+                    onEditCard={handleEditCard}
                 />
             ))}
         </section>

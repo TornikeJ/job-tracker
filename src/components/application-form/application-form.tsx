@@ -4,8 +4,8 @@ import Select from "../ui/select/select.tsx";
 import Tabs from "../ui/tabs/tabs.tsx";
 import {type FormEvent, useState} from "react";
 import Textarea from "../ui/textarea/textarea.tsx";
-import type {NewApplication, StageType} from "../../types/application.ts";
-import {format} from "date-fns";
+import type {Application, NewApplication, StageType} from "../../types/application.ts";
+import {format, isValid, parseISO} from "date-fns";
 
 type FormErrors = Partial<Record<keyof NewApplication, string>>;
 
@@ -21,28 +21,13 @@ function validate(form: NewApplication): FormErrors {
     }
 
     if (!form.date.trim()) {
-        errors.date = "Select the date applied.";
-    }
-
-    if (!form.date.trim()) {
         errors.date = "Enter the date applied.";
-    } else if (!isValidSlashDate(form.date.trim())) {
-        errors.date = "Use MM/DD/YYYY format (e.g., 2026-12-07).";
+    } else if (!isValidIsoDate(form.date.trim())) {
+        errors.date = "Use YYYY-MM-DD format (e.g., 2026-12-07).";
     }
 
-    function isValidSlashDate(value: string): boolean {
-        // 1. Check strict MM/DD/YYYY format
-        if (!/^\d{2}\/\d{2}\/\d{4}$/.test(value)) return false;
-
-        // 2. Verify it's a real calendar date (catches Month 13, Feb 30, etc.)
-        const [month, day, year] = value.split("/").map(Number);
-        const date = new Date(Date.UTC(year, month - 1, day));
-
-        return (
-            date.getUTCFullYear() === year &&
-            date.getUTCMonth() === month - 1 &&
-            date.getUTCDate() === day
-        );
+    function isValidIsoDate(value: string): boolean {
+        return /^\d{4}-\d{2}-\d{2}$/.test(value) && isValid(parseISO(value));
     }
 
     if (form.job?.trim()) {
@@ -59,21 +44,27 @@ function validate(form: NewApplication): FormErrors {
 export default function ApplicationForm({
                                             formId,
                                             stage,
+                                            card,
                                             onSubmit,
                                         }: {
     formId: string;
+    card?: Application;
     stage: StageType;
     onSubmit: (form: NewApplication) => void;
 }) {
-    const [form, setForm] = useState<NewApplication>({
-        company: "Test",
-        role: "Developer",
-        date: format(new Date(), 'MM/dd/yyyy'),
-        stage: stage ?? 'Wishlist',
-        job: "",
-        workType: "Remote",
-        note: "",
-    });
+    const [form, setForm] = useState<NewApplication>(() =>
+        card
+            ? {...card, job: card.job ?? "", note: card.note ?? ""}
+            : {
+                company: "",
+                role: "",
+                date: format(new Date(), "yyyy-MM-dd"),
+                stage: stage ?? "Wishlist",
+                job: "",
+                workType: "Remote",
+                note: "",
+            }
+    );
     const [touched, setTouched] = useState<Partial<Record<keyof NewApplication, boolean>>>({});
     const [isSubmitted, setIsSubmitted] = useState(false);
 
