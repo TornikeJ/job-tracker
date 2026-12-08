@@ -8,7 +8,9 @@
     box-shadow: 0 1px 2px 0 rgb(20 20 30 / 0.04);
 }
 
-.card:active { cursor: grabbing; }
+.card:active {
+    cursor: grabbing;
+}
 
 .card--footer {
     display: flex;
@@ -19,4 +21,9 @@
 .card--date {
     color: #6B6B76;
     font-size: 12px;
+}
+
+.card--dragging {
+    opacity: 0.35;
+    border: 1px dashed #999;
 }
