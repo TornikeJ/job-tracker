@@ -1,19 +1,17 @@
+import {ACTIVE_STAGES, STAGES} from "../../features/applications/application.constants.ts";
 import "./board.css";
 import BoardColumn from "./board-column/board-column.tsx";
-import type {Application, NewApplication, StageType} from "../../types/application.ts";
-import SearchInput from "../ui/search-input/search-input.tsx";
-import Button from "../button/button.tsx";
-import Modal from "../ui/modals/modal.tsx";
+import type {Application, NewApplication, Stage} from "../../features/applications/application.types.ts";
+import SearchInput from "../../components/ui/search-input/search-input.tsx";
+import Button from "../../components/ui/button/button.tsx";
+import Modal from "../../components/ui/modal/modal.tsx";
 import {useState} from "react";
-import ApplicationForm from "../application-form/application-form.tsx";
+import ApplicationForm from "../../features/applications/components/application-form/application-form.tsx";
 
-import {useAppContext} from "../../hooks/useAppContext.tsx";
+import {useAppContext} from "../../features/applications/hooks/useAppContext.ts";
 
 export default function Board() {
     const {applications, setApplications} = useAppContext();
-
-    const STAGES: StageType[] = ["Wishlist", "Applied", "Interview", "Offer"];
-    const ACTIVE_STAGES: StageType[] = ["Interview", "Offer"];
 
     const columns = STAGES.map((stage) => ({
         stage,
@@ -43,7 +41,7 @@ export default function Board() {
     }
 
     type ModalState =
-        | { type: "create"; stage?: StageType }
+        | { type: "create"; stage?: Stage }
         | { type: "edit"; card: Application }
         | null;
 
@@ -51,7 +49,7 @@ export default function Board() {
     const card = modal?.type === "edit" ? modal.card : undefined;
     const stage = modal?.type === "create" ? modal.stage : undefined;
 
-    function handleAddNewCard(stage?: StageType) {
+    function handleAddNewCard(stage?: Stage) {
         setModal({type: "create", stage});
     }
 
@@ -64,7 +62,7 @@ export default function Board() {
     }
 
 
-    function handleMoveCard(cardId: string, targetStage: StageType) {
+    function handleMoveCard(cardId: string, targetStage: Stage) {
         setApplications((prev) => {
             const current = prev.find((app) => app.id === cardId);
             if (!current || current.stage === targetStage) return prev;

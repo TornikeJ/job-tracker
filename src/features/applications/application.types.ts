@@ -1,4 +1,6 @@
-export type StageType = "Wishlist" | "Applied" | "Interview" | "Offer";
+import type {STAGES} from "./application.constants.ts";
+
+export type Stage = typeof STAGES[number];
 export type WorkType = "Remote" | "Hybrid" | "On-site";
 
 export interface Application {
@@ -7,15 +9,14 @@ export interface Application {
     role: string;
     workType: WorkType;
     date: string;
-    stage: StageType;
+    stage: Stage;
     job?: string;
     note?: string;
 }
 
-// Has every field of Application EXCEPT "id"
 export type NewApplication = Omit<Application, "id">;
 
-export interface BoardColumnType {
-    stage: StageType;
+export interface BoardColumnData {
+    stage: Stage;
     cards: Application[];
 }

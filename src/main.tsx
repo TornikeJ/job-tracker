@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import {createBrowserRouter, Navigate, RouterProvider} from "react-router";
-import Board from "./components/board/board.tsx";
+import Board from "./pages/board/board.tsx";
 
 const router = createBrowserRouter([
     {

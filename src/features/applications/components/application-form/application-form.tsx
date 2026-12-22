@@ -1,10 +1,11 @@
-import Input from "../ui/input/input.tsx";
+import {STAGE_OPTIONS} from "../../application.constants.ts";
+import Input from "../../../../components/ui/input/input.tsx";
 import "./application-form.css";
-import Select from "../ui/select/select.tsx";
-import Tabs from "../ui/tabs/tabs.tsx";
+import Select from "../../../../components/ui/select/select.tsx";
+import Tabs from "../../../../components/ui/tabs/tabs.tsx";
 import {type FormEvent, useState} from "react";
-import Textarea from "../ui/textarea/textarea.tsx";
-import type {Application, NewApplication, StageType} from "../../types/application.ts";
+import Textarea from "../../../../components/ui/textarea/textarea.tsx";
+import type {Application, NewApplication, Stage} from "../../application.types.ts";
 import {format, isValid, parseISO} from "date-fns";
 
 type FormErrors = Partial<Record<keyof NewApplication, string>>;
@@ -47,7 +48,7 @@ export default function ApplicationForm({
                                         }: {
     formId: string;
     card?: Application;
-    stage?: StageType;
+    stage?: Stage;
     onSubmit: (form: NewApplication) => void;
 }) {
     const [form, setForm] = useState<NewApplication>(() =>
@@ -148,12 +149,7 @@ export default function ApplicationForm({
                         <Select
                             id="Stage"
                             value={form.stage}
-                            options={[
-                                {label: "Wishlist", value: "Wishlist"},
-                                {label: "Applied", value: "Applied"},
-                                {label: "Interview", value: "Interview"},
-                                {label: "Offer", value: "Offer"},
-                            ]}
+                            options={STAGE_OPTIONS}
                             placeholder="Select Stage"
                             onSelect={(stage) => setForm((prev) => ({...prev, stage}))}
                         />

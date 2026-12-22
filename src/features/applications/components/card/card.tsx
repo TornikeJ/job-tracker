@@ -2,7 +2,7 @@ import Badge from "../badge/badge.tsx";
 import "./card.css";
 import {differenceInCalendarDays, parseISO, format, isValid} from 'date-fns';
 import * as React from "react";
-import type {Application} from "../../types/application.ts";
+import type {Application} from "../../application.types.ts";
 import {useState} from "react";
 
 interface CardProps extends Application {

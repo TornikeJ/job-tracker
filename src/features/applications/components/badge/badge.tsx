@@ -1,5 +1,5 @@
 import "./badge.css";
-import type {WorkType} from "../../types/application.ts";
+import type {WorkType} from "../../application.types.ts";
 
 interface BadgeProps {
     workType: WorkType;

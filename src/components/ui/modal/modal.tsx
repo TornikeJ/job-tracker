@@ -1,7 +1,7 @@
 import {useEffect, useRef} from "react";
 import "./modal.css";
 import * as React from "react";
-import Button from "../../button/button.tsx";
+import Button from "../button/button.tsx";
 
 interface ModalProps {
     isOpen: boolean;

@@ -1,18 +1,18 @@
 import "./board-column.css";
-import Card from "../../card/card.tsx";
-import type {Application, BoardColumnType, StageType} from "../../../types/application.ts";
-import Button from "../../button/button.tsx";
+import Card from "../../../features/applications/components/card/card.tsx";
+import type {Application, BoardColumnData, Stage} from "../../../features/applications/application.types.ts";
+import Button from "../../../components/ui/button/button.tsx";
 import {useState} from "react";
 import * as React from "react";
 
 export interface BoardColumnProps {
-    column: BoardColumnType;
-    addNewCard: (stage: StageType) => void;
-    onDropCard: (cardId: string, targetStage: StageType) => void;
+    column: BoardColumnData;
+    addNewCard: (stage: Stage) => void;
+    onDropCard: (cardId: string, targetStage: Stage) => void;
     onEditCard: (cardId: Application) => void;
 }
 
-const STAGE_CLASS: Record<StageType, string> = {
+const STAGE_CLASS: Record<Stage, string> = {
     Wishlist: "row--wishlist",
     Applied: "row--applied",
     Interview: "row--interview",
