@@ -19,8 +19,9 @@ export default function Button({
                                    ...rest
                                }: ButtonProps) {
     return <button
+        {...rest}
         className={`button text-small button-${size} border-${border} button-${variant}`}
-        {...rest}>
+    >
         {children}
     </button>
 }

@@ -42,20 +42,27 @@ export default function Board() {
         handleCloseModal();
     }
 
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [stage, setStage] = useState<StageType>('Wishlist');
-    const [card, setEditCard] = useState<Application>();
+    type ModalState =
+        | { type: "create"; stage?: StageType }
+        | { type: "edit"; card: Application }
+        | null;
+
+    const [modal, setModal] = useState<ModalState>(null);
+    const card = modal?.type === "edit" ? modal.card : undefined;
+    const stage = modal?.type === "create" ? modal.stage : undefined;
+
+    function handleAddNewCard(stage?: StageType) {
+        setModal({type: "create", stage});
+    }
+
+    function handleEditCard(card: Application) {
+        setModal({type: "edit", card});
+    }
 
     function handleCloseModal() {
-        setIsModalOpen(false);
-        setStage('Wishlist');
-        setEditCard(undefined)
+        setModal(null);
     }
 
-    function handleAddNewCard(stage: StageType) {
-        setStage(stage);
-        setIsModalOpen(true);
-    }
 
     function handleMoveCard(cardId: string, targetStage: StageType) {
         setApplications((prev) => {
@@ -63,14 +70,9 @@ export default function Board() {
             if (!current || current.stage === targetStage) return prev;
 
             return prev.map((app) =>
-                app.id === cardId ? { ...app, stage: targetStage } : app
+                app.id === cardId ? {...app, stage: targetStage} : app
             );
         });
-    }
-
-    function handleEditCard(card: Application) {
-        setEditCard(card);
-        setIsModalOpen(true);
     }
 
     function handleDeleteCard(cardId: string) {
@@ -86,9 +88,9 @@ export default function Board() {
             </div>
             <div className="board--header-action">
                 <SearchInput></SearchInput>
-                <Button onClick={() => setIsModalOpen(true)}>New Application</Button>
+                <Button onClick={() => handleAddNewCard()}>New Application</Button>
                 <Modal
-                    isOpen={isModalOpen}
+                    isOpen={modal !== null}
                     onClose={handleCloseModal}
                     formId="application-form"
                     title={`${card ? 'Edit' : 'New'} application`}

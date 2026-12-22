@@ -20,9 +20,7 @@ function validate(form: NewApplication): FormErrors {
         errors.role = "Enter the role title.";
     }
 
-    if (!form.date.trim()) {
-        errors.date = "Enter the date applied.";
-    } else if (!isValidIsoDate(form.date.trim())) {
+    if (form.date.trim() && !isValidIsoDate(form.date.trim())) {
         errors.date = "Use YYYY-MM-DD format (e.g., 2026-12-07).";
     }
 
@@ -49,7 +47,7 @@ export default function ApplicationForm({
                                         }: {
     formId: string;
     card?: Application;
-    stage: StageType;
+    stage?: StageType;
     onSubmit: (form: NewApplication) => void;
 }) {
     const [form, setForm] = useState<NewApplication>(() =>
@@ -85,7 +83,7 @@ export default function ApplicationForm({
 
         if (!isValid) return;
 
-        onSubmit(form);
+        onSubmit({...form, date: form.date.trim()});
     }
 
     const companyError = getFieldError("company");
@@ -166,14 +164,17 @@ export default function ApplicationForm({
                         <label htmlFor="Date">Date applied</label>
                         <Input
                             id="Date"
-                            placeholder="Date Applied"
+                            placeholder="YYYY-MM-DD"
+                            error={Boolean(dateError)}
+                            aria-describedby={dateError ? "date-error" : undefined}
+                            onBlur={() => handleBlur("date")}
                             value={form.date}
                             onChange={(e) =>
                                 setForm((prev) => ({...prev, date: e.target.value}))
                             }
                         />
                         {dateError && (
-                            <span className="error-message" role="alert">
+                            <span id="date-error" className="error-message" role="alert">
                                 {dateError}
                             </span>
                         )}

@@ -1,6 +1,6 @@
 import Badge from "../badge/badge.tsx";
 import "./card.css";
-import {differenceInCalendarDays, parseISO, format} from 'date-fns';
+import {differenceInCalendarDays, parseISO, format, isValid} from 'date-fns';
 import * as React from "react";
 import type {Application} from "../../types/application.ts";
 import {useState} from "react";
@@ -10,14 +10,11 @@ interface CardProps extends Application {
 }
 
 export default function Card({id, company, role, workType, date, onClick}: CardProps) {
-    const parsedDate = parseISO(date);
+    const parsedDate = parseISO(date.trim());
     const daysAgo = differenceInCalendarDays(new Date(), parsedDate);
-    const dateToDisplay =
-        daysAgo < 10
-            ? daysAgo <= 0
-                ? "Saved today"
-                : `Saved ${daysAgo}d ago`
-            : format(parsedDate, "d MMM");
+    const dateToDisplay = daysAgo === 0
+        ? "Saved today"
+        : `Saved ${daysAgo}d ago`;
     const [isDragging, setIsDragging] = useState(false);
 
     function handleDragStart(e: React.DragEvent<HTMLElement>) {
@@ -51,7 +48,13 @@ export default function Card({id, company, role, workType, date, onClick}: CardP
         <p className="text-normal mb-8">{role}</p>
         <div className="card--footer">
             <Badge workType={workType}/>
-            <time className="card--date" dateTime={date}>{dateToDisplay}</time>
+            {date.trim() && (isValid(parsedDate) ? (
+                <time className="card--date" dateTime={date.trim()}>
+                    {daysAgo >= 0 && daysAgo < 10 ? dateToDisplay : format(parsedDate, "d MMM yyyy")}
+                </time>
+            ) : (
+                <span className="card--date">Invalid date</span>
+            ))}
         </div>
     </article>;
 }
