@@ -1,6 +1,6 @@
 import {useOutletContext} from "react-router";
-import type {AppOutletContext} from "../../../App.tsx";
+import type {useApplications} from "./useApplications.ts";
 
 export function useAppContext() {
-    return useOutletContext<AppOutletContext>();
+    return useOutletContext<ReturnType<typeof useApplications>>();
 }

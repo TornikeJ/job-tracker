@@ -1,25 +1,28 @@
-import {INITIAL_APPLICATIONS} from "./features/applications/application.mock.ts";
 import {Outlet} from "react-router";
 import "./App.css";
 import Sidebar from "./components/sidebar/sidebar.tsx";
-import type {Application} from "./features/applications/application.types.ts";
-import * as React from "react";
+import {useApplications} from "./features/applications/hooks/useApplications.ts";
 import {useState} from "react";
+import type {WorkType} from "./features/applications/application.types.ts";
 
-export interface AppOutletContext {
-    applications: Application[];
-    setApplications: React.Dispatch<React.SetStateAction<Application[]>>;
-}
 
 function App() {
-    const [applications, setApplications] = useState<Application[]>(INITIAL_APPLICATIONS);
+    const [workTypes, setWorkTypes] = useState<WorkType[]>([]);
+    const applicationStore = useApplications(workTypes);
+
+    function toggleWorkType(type: WorkType) {
+        setWorkTypes(current => current.includes(type)
+            ? current.filter(value => value !== type)
+            : [...current, type]);
+    }
+
     return (
         <div className="container">
             <div className="sidebar">
-                <Sidebar/>
+                <Sidebar selected={workTypes} onToggle={toggleWorkType} onClear={() => setWorkTypes([])}/>
             </div>
             <div className="content">
-                <Outlet context={{applications, setApplications}}/>
+                <Outlet context={applicationStore}/>
             </div>
         </div>
     );

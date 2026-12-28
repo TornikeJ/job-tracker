@@ -6,39 +6,8 @@ import Tabs from "../../../../components/ui/tabs/tabs.tsx";
 import {type FormEvent, useState} from "react";
 import Textarea from "../../../../components/ui/textarea/textarea.tsx";
 import type {Application, NewApplication, Stage} from "../../application.types.ts";
-import {format, isValid, parseISO} from "date-fns";
-
-type FormErrors = Partial<Record<keyof NewApplication, string>>;
-
-function validate(form: NewApplication): FormErrors {
-    const errors: FormErrors = {};
-
-    if (!form.company.trim()) {
-        errors.company = "Enter the company name.";
-    }
-
-    if (!form.role.trim()) {
-        errors.role = "Enter the role title.";
-    }
-
-    if (form.date.trim() && !isValidIsoDate(form.date.trim())) {
-        errors.date = "Use YYYY-MM-DD format (e.g., 2026-12-07).";
-    }
-
-    function isValidIsoDate(value: string): boolean {
-        return /^\d{4}-\d{2}-\d{2}$/.test(value) && isValid(parseISO(value));
-    }
-
-    if (form.job?.trim()) {
-        try {
-            new URL(form.job);
-        } catch {
-            errors.job = "Enter a valid URL (e.g., https://...).";
-        }
-    }
-
-    return errors;
-}
+import {format} from "date-fns";
+import {validateApplication} from "./application-form.validation.ts";
 
 export default function ApplicationForm({
                                             formId,
@@ -67,7 +36,7 @@ export default function ApplicationForm({
     const [touched, setTouched] = useState<Partial<Record<keyof NewApplication, boolean>>>({});
     const [isSubmitted, setIsSubmitted] = useState(false);
 
-    const errors = validate(form);
+    const errors = validateApplication(form);
     const isValid = Object.keys(errors).length === 0;
 
     const getFieldError = (field: keyof NewApplication) =>

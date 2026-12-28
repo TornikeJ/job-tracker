@@ -5,6 +5,7 @@ export type WorkType = "Remote" | "Hybrid" | "On-site";
 
 export interface Application {
     id: string;
+    nextStep?: {title: string; date: string};
     company: string;
     role: string;
     workType: WorkType;

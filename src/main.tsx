@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.tsx'
 import {createBrowserRouter, Navigate, RouterProvider} from "react-router";
 import Board from "./pages/board/board.tsx";
+import List from "./pages/list/list.tsx";
 
 const router = createBrowserRouter([
     {
@@ -12,9 +13,9 @@ const router = createBrowserRouter([
         children: [
             {index: true, element: <Navigate to="/board" replace/>}, // Redirect "/" -> "/board"
             {path: "board", Component: Board},
-            {path: "list", element: <div>List View</div>},
-            {path: "calendar", element: <div>Calendar View</div>},
-            {path: "notes", element: <div>Notes View</div>},
+            {path: "list", Component: List},
+            {path: "calendar", element: <Navigate to="/board" replace/>},
+            {path: "notes", element: <Navigate to="/board" replace/>},
         ],
     },
 ]);

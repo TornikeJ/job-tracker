@@ -1,0 +1,121 @@
+﻿.list-table-wrap {
+    background: white;
+    border: 1px solid #e6e6ea;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.list-table {
+    width: 100%;
+    min-width: 740px;
+    text-align: left;
+}
+
+.list-table th, .list-table td {
+    vertical-align: middle;
+    padding: 10px 16px;
+    border-bottom: 1px solid #eeeef3;
+    overflow-wrap: anywhere;
+}
+
+.list-table th {
+    background: #fafafc;
+    font-size: 11px;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    height: 44px;
+    color: #626278;
+    white-space: nowrap;
+}
+
+.list-table th:first-child { width: 28%; }
+.list-table th:nth-child(2), .list-table th:nth-child(3) { width: 14.5%; }
+.list-table th:nth-child(4) { width: 18%; }
+.list-table td { height: 55px; }
+.list-table td:first-child div, .list-table td:nth-child(5) { color: #46465d; }
+.list-table td:last-child { text-align: right; padding-left: 0; }
+.list-table td[colspan] { text-align: center; padding: 32px; }
+.list-table tr:last-child td { border: none; }
+.list-table tbody tr:hover { background: #fafaff; }
+.list-table button {
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.list-table .list-company { font-weight: 600; overflow-wrap: anywhere; }
+.list-table .list-company:hover { text-decoration: underline; }
+.list-table .list-actions { color: #626272; font-size: 10px; padding: 8px; border-radius: 6px; }
+.list-table .list-actions:hover { background: #ececf8; }
+.list-table th button { color: #4141bc; text-transform: uppercase; font-weight: 600; }
+.list-table .badge, .list-stage, .list-table time { white-space: nowrap; }
+.list-dash { color: #79798c; }
+.list-stage::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #898996;
+}
+
+.list-stage[data-stage="Applied"]::before { background: #4949d1; }
+.list-stage[data-stage="Interview"]::before { background: #c97508; }
+.list-stage[data-stage="Offer"]::before { background: #29925a; }
+
+.list-table .mobile-label { display: none; }
+
+@media (max-width: 780px), (min-width: 901px) and (max-width: 1040px) {
+    .list-table-wrap { border: 0; background: transparent; }
+    .list-table, .list-table thead, .list-table thead tr, .list-table tbody {
+        display: block;
+        min-width: 0;
+    }
+    .list-table th:not([aria-sort]) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        clip-path: inset(50%);
+    }
+    .list-table th[aria-sort] {
+        display: block;
+        background: transparent;
+        height: auto;
+        padding: 0;
+        border: none;
+    }
+    .list-table th button { padding: 12px 0; }
+    .list-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 14px;
+        margin-bottom: 10px;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e6e6ea;
+    }
+    .list-table tbody td {
+        height: auto;
+        border: none;
+        padding: 0;
+    }
+    .list-table td:first-child { grid-column: 1; }
+    .list-table .list-company { font-size: 15px; }
+    .list-table td:last-child { grid-area: 1 / 2; }
+    .list-table td:nth-child(3) { text-align: right; }
+    .list-table .list-next-step, .list-table .list-applied, .list-table tr td[colspan] {
+        grid-column: 1 / -1;
+    }
+    .list-table .mobile-label {
+        display: inline-block;
+        width: 96px;
+        color: #666677;
+    }
+}

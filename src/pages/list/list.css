@@ -1,0 +1,37 @@
+﻿.application-list {
+    font: 13px/1.35 var(--sans);
+    color: #1e1e2a;
+    letter-spacing: normal;
+}
+
+.list-filters [role="group"] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.list-filters {
+    margin-bottom: 14px;
+}
+
+.list-filters button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    padding: 0 14px;
+    min-height: 42px;
+    border: 1px solid #d9d9df;
+    background: white;
+    border-radius: 8px;
+}
+
+.list-filters button span { font-size: 12px; margin-left: 3px; }
+.list-filters button:hover { border-color: #9292dd; }
+.list-filters button[aria-pressed="true"] {
+    color: #3737b5;
+    border-color: #c8c8fa;
+    background: #eeeefe;
+}
+
+.list-count { margin-top: 14px; color: #626273; }

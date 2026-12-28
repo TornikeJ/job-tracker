@@ -1,27 +1,18 @@
-.board--header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.board--header-action {
-    display: flex;
-    gap: 8px;
-}
-
-.board h2 {
-    font-weight: bold;
-    margin-bottom: 2px;
-}
-
-.board p {
-    color: #6B6B76;
-}
-
 .board--columns {
     display: flex;
     gap: 16px;
+    overflow-x: auto;
+    padding: 3px 3px 12px;
+    scroll-snap-type: x proximity;
+}
+
+.board--columns .column {
+    flex: 1 0 210px;
+    min-width: 0;
+    scroll-snap-align: start;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+    .board--columns .column { flex-basis: 86%; }
 }
