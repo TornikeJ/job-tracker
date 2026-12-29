@@ -25,3 +25,15 @@
     padding: 20px 28px 32px;
 }
 
+@media (max-width: 900px) {
+    .container { flex-direction: column; }
+    .sidebar {
+        flex: none;
+        min-width: 0;
+        padding: 10px 16px;
+        border: 0;
+        border-bottom: 1px solid #e6e6ea;
+    }
+    .content { flex: 1; padding: 16px; }
+}
+

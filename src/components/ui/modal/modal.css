@@ -53,6 +53,13 @@
     margin-left: auto;
 }
 
+@media (max-width: 600px) {
+    .modal-panel { width: calc(100% - 24px); max-height: 92dvh; }
+    .modal-header, .modal-body, .modal-footer { padding: 14px; }
+    .modal-footer { flex-wrap: wrap; gap: 8px; }
+    .modal-footer .button { padding-inline: 10px; }
+}
+
 @keyframes modal-fade-in {
     from {
         opacity: 0;
